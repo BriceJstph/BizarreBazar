@@ -95,20 +95,15 @@ function refreshImages(){
         htmlImages[1].src = falseFilename1;
     }
 
-    let toGrab = "";
-    if (indices.length==1)
-        toGrab = objectNameList[indices[0]];
-    else
-        toGrab = objectNameList[secondShapeId];
-    console.log(`Grab the ${toGrab} !`);
+    console.log(`Quick, grab the ${(indices.length==1) ? objectNameList[indices[0]] : objectNameList[secondShapeId]} !`);
 
     randomizeImagePositions();
 
     playTheTick()
     setTimeout(playTheTick,300);
     setTimeout(playTheTick,600);
-    setTimeout(showImages,600);
-    setTimeout(() => {canChange = true},600);
+    setTimeout(showImages,650); //tick sound is 100ms long
+    setTimeout(() => {canChange = true},650); //tick sound is 100ms long
 
     //console.log(`${falseFilename1} ${falseFilename2} ${indices}`);
 }
