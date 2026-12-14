@@ -12,11 +12,36 @@ const scoreButtons = document.querySelectorAll(".score");
 let canChange = true;
 let firstClic = true;
 
+
+//events pour gerer les clics sur les carres de score
 scoreButtons.forEach((button) => {
     let score = 0;
+    let pressTimer;
+    let held = false; //est ce que le clic a ete maintenu ?
 
+    //On lance un timeout qui decrement au bout de Xms
+    button.addEventListener("pointerdown", () => {
+        held = false;
+        pressTimer = setTimeout(() => {
+            score -= 1;
+            button.textContent = score;
+            held = true;
+        }, 500);
+    });
+
+    //On ne decrement pas si le clic remonte ou est annulé !
+    const cancelPress = () => clearTimeout(pressTimer);
+    button.addEventListener("pointerup", cancelPress);
+    button.addEventListener("pointercancel", cancelPress);
+
+    //clic = increment sauf si maintenu
     button.addEventListener("click", (event) => {
         event.stopPropagation();
+        if (held) {
+            held = false;
+            return;
+        }
+
         score += 1;
         button.textContent = score;
     });
@@ -138,7 +163,7 @@ function refreshImages(){
 
 document.addEventListener("click", refreshImages);
 document.addEventListener("keydown", (event) => {
-    if (event.code === "Space" && !event.target.closest(".score")) {
+    if (event.code === "Space") {
         refreshImages();
     }
 });
