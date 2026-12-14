@@ -7,12 +7,30 @@ const audioTick = new Audio("audio/tick.mp3");
 
 const htmlImages = document.querySelectorAll("img");
 const tapToPlay = document.querySelector(".tap-to-play");
+const scoreButtons = document.querySelectorAll(".score");
 
 let canChange = true;
+let firstClic = true;
+
+scoreButtons.forEach((button) => {
+    let score = 0;
+
+    button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        score += 1;
+        button.textContent = score;
+    });
+});
 
 function hideImages() {
     htmlImages.forEach((image) => {
         image.style.visibility = "hidden";
+    });
+}
+
+function showButton() {
+    scoreButtons.forEach((image) => {
+        image.style.visibility = "visible";
     });
 }
 
@@ -58,11 +76,20 @@ function playTheTick() {
     }
 }
 
+function firstClicHandle(){
+    tapToPlay.remove();
+    showButton();
+    firstClic = false;
+}
+
 function refreshImages(){
     if (!canChange)
         return;
 
-    tapToPlay.remove();
+    if (firstClic == true){
+        firstClicHandle()
+    }
+    
     canChange = false;
 
     hideImages();
@@ -111,7 +138,7 @@ function refreshImages(){
 
 document.addEventListener("click", refreshImages);
 document.addEventListener("keydown", (event) => {
-    if (event.code === "Space") {
+    if (event.code === "Space" && !event.target.closest(".score")) {
         refreshImages();
     }
 });

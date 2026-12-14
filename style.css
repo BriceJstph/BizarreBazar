@@ -33,3 +33,38 @@ body {
     justify-content: center; /* axe horiz*/
     align-items: center; /*axe vertical*/
 }
+
+.score {
+    position: fixed;
+    z-index: 1;
+    width: clamp(5rem, 12vw, 7rem);
+    height: clamp(5rem, 12vw, 7rem);
+    border: 3px solid black;
+    border-radius: 12px;
+    background-color: lightgray;
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 3vw;
+    cursor: pointer;
+    visibility: hidden;
+}
+
+.score--top-left {
+    top: 1rem;
+    left: 1rem;
+}
+
+.score--top-right {
+    top: 1rem;
+    right: 1rem;
+}
+
+.score--bottom-left {
+    bottom: 1rem;
+    left: 1rem;
+}
+
+.score--bottom-right {
+    right: 1rem;
+    bottom: 1rem;
+}
